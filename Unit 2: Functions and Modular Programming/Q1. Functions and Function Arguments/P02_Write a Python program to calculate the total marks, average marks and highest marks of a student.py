@@ -6,6 +6,20 @@
 # •	Display the student result using formatted output.
 
 
+# Taking input first
+name = input("Enter student name: ")
+roll_no = int(input("Enter roll number: "))
+
+n = int(input("Enter number of subjects: "))
+
+marks = []
+
+for i in range(n):
+    mark = int(input("Enter marks: "))
+    marks.append(mark)
+
+
+# Defining function after input
 def student_result(name, *marks, **info):
 
     total = sum(marks)
@@ -15,49 +29,32 @@ def student_result(name, *marks, **info):
     return total, average, highest
 
 
-# Accept student details
-name = input("Enter student name: ")
-
-roll_no = int(input("Enter roll number: "))
-student_class = input("Enter class: ")
-
-# Accept subject marks
-m1 = int(input("Enter English marks: "))
-m2 = int(input("Enter Maths marks: "))
-m3 = int(input("Enter Science marks: "))
-m4 = int(input("Enter Computer marks: "))
-
-# Calling function using *args and **kwargs
+# Calling function
 total, average, highest = student_result(
-    name, m1, m2, m3, m4,
-    roll_no=roll_no,
-    student_class=student_class
+    name, *marks, roll_no=roll_no
 )
 
-# Display student result
-print("\n------ STUDENT RESULT ------")
+
+# Display result
 print("Student Name:", name)
 print("Roll Number:", roll_no)
-print("Class:", student_class)
-print("Total Marks:", total)
-print("Average Marks:", average)
-print("Highest Marks:", highest)
+print("Total:", total)
+print("Average:", average)
+print("Highest:", highest)
+
 
 
 
 # Enter student name: Pravin
 # Enter roll number: 21
-# Enter class: MCA
+# Enter number of subjects: 4
+# Enter marks: 80
+# Enter marks: 90
+# Enter marks: 85
+# Enter marks: 95
 
-# Enter English marks: 80
-# Enter Maths marks: 90
-# Enter Science marks: 85
-# Enter Computer marks: 95
-
-# ------ STUDENT RESULT ------
 # Student Name: Pravin
 # Roll Number: 21
-# Class: MCA
-# Total Marks: 350
-# Average Marks: 87.5
-# Highest Marks: 95
+# Total: 350
+# Average: 87.5
+# Highest: 95
